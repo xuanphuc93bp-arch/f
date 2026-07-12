@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách Website Thú Vị - WonderWeb ✨</title>
+    <style>
+        /* RESET & GENERAL STYLES */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #161f32;
+            --accent-color: #3b82f6;
+            --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --tag-bg: #1e293b;
+            --border-color: #24324d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            background-color: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-item a {
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: color 0.3s;
+        }
+
+        .nav-item a:hover, .nav-item.active a {
+            color: var(--text-main);
+        }
+
+        .cta-nav {
+            background: var(--accent-gradient);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        /* LIST HERO SECTION */
+        .list-hero {
+            padding: 140px 0 40px;
+            background: radial-gradient(circle at 50% -20%, rgba(59, 130, 246, 0.15) 0%, rgba(11, 15, 25, 0) 50%);
+        }
+
+        .list-hero h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .list-hero h1 span {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .list-hero p {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        /* SEARCH & FILTER CONTROLS */
+        .controls-wrapper {
+            margin-bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .controls-wrapper {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        /* Search Bar */
+        .search-box {
+            position: relative;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            padding-left: 45px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            color: var(--text-main);
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .search-box::before {
+            content: '🔍';
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+            opacity: 0.6;
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+            scrollbar-width: none; /* Khử scrollbar trên Firefox */
+        }
+
+        .filter-tabs::-webkit-scrollbar {
+            display: none; /* Khử scrollbar trên Chrome/Safari */
+        }
+
+        .tab-btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            border-color: #4b5563;
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            background: var(--accent-gradient);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        /* MAIN GRID LIST */
+        .web-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .web-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .web-card:hover {
+            transform: translateY(-5px);
+            border-color: #4b5563;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .web-thumb {
+            height: 150px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .web-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .web-content h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .web-content h3 a:hover {
+            color: var(--accent-color);
+        }
+
+        .web-content p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+            flex-grow: 1; /* Đẩy cụm tag xuống dưới đáy card nếu chữ ngắn */
+        }
+
+        .tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: auto;
+        }
+
+        .tag {
+            background-color: var(--tag-bg);
+            color: var(--accent-color);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* PAGINATION (PHÂN TRANG) */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 40px;
+        }
+
+        .page-btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .page-btn:hover:not(.disabled), .page-btn.active {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: transparent;
+        }
+
+        .page-btn.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #070a10;
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-content p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 14px;
+            color: var(--accent-color);
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            .list-hero h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">WonderWeb ✨</a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#">Khám phá</a></li>
+                <li class="nav-item active"><a href="#">Thể loại</a></li>
+                <li class="nav-item"><a href="#">Về chúng tôi</a></li>
+            </ul>
+            <a href="#" class="cta-nav">Đóng góp Web hay</a>
+        </div>
+    </header>
+
+    <section class="list-hero">
+        <div class="container">
+            <h1>Kho Lưu Trữ <span>Website Thú Vị</span></h1>
+            <p>Khám phá toàn bộ những ngóc ngách kỳ lạ và hữu ích nhất của thế giới Internet.</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="controls-wrapper">
+            <div class="search-box">
+                <input type="text" placeholder="Tìm kiếm trang web...">
+            </div>
+            <div class="filter-tabs">
+                <button class="tab-btn active">Tất cả</button>
+                <button class="tab-btn">🛠️ Công cụ</button>
+                <button class="tab-btn">🎮 Giải trí</button>
+                <button class="tab-btn">🧠 Kiến thức</button>
+                <button class="tab-btn">🎨 Sáng tạo</button>
+            </div>
+        </div>
+
+        <div class="web-grid">
+            <div class="web-card">
+                <div class="web-thumb">📻</div>
+                <div class="web-content">
+                    <h3><a href="https://radio.garden" target="_blank">Radio Garden</a></h3>
+                    <p>Bản đồ tương tác 3D cho phép bạn xoay quả địa cầu và lắng nghe hàng ngàn đài phát thanh trực tiếp từ khắp nơi trên thế giới.</p>
+                    <div class="tags">
+                        <span class="tag">#BảnĐồ</span>
+                        <span class="tag">#ÂmNhạc</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="web-card">
+                <div class="web-thumb">☝️</div>
+                <div class="web-content">
+                    <h3><a href="https://pointerpointer.com/" target="_blank">Pointer Pointer</a></h3>
+                    <p>Di chuột đến đâu, hệ thống sẽ tự động tìm một bức ảnh ngẫu nhiên có người đang chỉ tay chính xác vào con trỏ của bạn.</p>
+                    <div class="tags">
+                        <span class="tag">#KỳQuặc</span>
+                        <span class="tag">#VuiVẻ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="web-card">
+                <div class="web-thumb">🚀</div>
+                <div class="web-content">
+                    <h3><a href="https://neal.fun/" target="_blank">Neal.fun</a></h3>
+                    <p>Thiên đường của những mini-game tương tác sáng tạo, từ thử thách tiêu sạch tiền của Bill Gates đến thiết kế đồ công nghệ.</p>
+                    <div class="tags">
+                        <span class="tag">#TròChơi</span>
+                        <span class="tag">#GiếtThờiGian</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="web-card">
+                <div class="web-thumb">🪟</div>
+                <div class="web-content">
+                    <h3><a href="https://www.window-swap.com/" target="_blank">WindowSwap</a></h3>
+                    <p>Nhìn ra thế giới qua lăng kính của người khác. Mở một ô cửa sổ ngẫu nhiên được chia sẻ từ nhà của những người lạ trên thế giới.</p>
+                    <div class="tags">
+                        <span class="tag">#Chill</span>
+                        <span class="tag">#KếtNối</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="web-card">
+                <div class="web-thumb">🌌</div>
+                <div class="web-content">
+                    <h3><a href="https://scaleofuniverse.com/" target="_blank">The Scale of the Universe</a></h3>
+                    <p>Khám phá thang đo của vạn vật trong vũ trụ. Cuộn chuột để phóng to từ hạt quark siêu nhỏ đến ranh giới vũ trụ bao la.</p>
+                    <div class="tags">
+                        <span class="tag">#KhoaHọc</span>
+                        <span class="tag">#VũTrụ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="web-card">
+                <div class="web-thumb">✏️</div>
+                <div class="web-content">
+                    <h3><a href="https://quickdraw.withgoogle.com/" target="_blank">Quick, Draw!</a></h3>
+                    <p>Thử tài hội họa với AI của Google. Bạn vẽ nguệch ngoạc một vật trong 20 giây và AI sẽ đoán xem đó là cái gì.</p>
+                    <div class="tags">
+                        <span class="tag">#TríTuệNhânTạo</span>
+                        <span class="tag">#Game</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="web-card">
+                <div class="web-thumb">🦖</div>
+                <div class="web-content">
+                    <h3><a href="https://neal.fun/earth-reviews/" target="_blank">Earth Reviews</a></h3>
+                    <p>Một góc hài hước nơi con người vào chấm điểm 5 sao hay 1 sao cho mọi thứ trên Trái Đất như: oxy, khủng long, hay việc đi ngủ.</p>
+                    <div class="tags">
+                        <span class="tag">#HàiHước</span>
+                        <span class="tag">#CộngĐồng</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="web-card">
+                <div class="web-thumb">🎵</div>
+                <div class="web-content">
+                    <h3><a href="https://everynoise.com/" target="_blank">Every Noise at Once</a></h3>
+                    <p>Một bản đồ khổng lồ chứa hàng ngàn thể loại âm nhạc trên thế giới. Bấm vào bất kỳ dòng chữ nào để nghe thử giai điệu đặc trưng.</p>
+                    <div class="tags">
+                        <span class="tag">#ÂmNhạc</span>
+                        <span class="tag">#KhámPhá</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="web-card">
+                <div class="web-thumb">📸</div>
+                <div class="web-content">
+                    <h3><a href="https://www.remove.bg/" target="_blank">Remove.bg</a></h3>
+                    <p>Công cụ tự động xóa phông nền ảnh chỉ trong vòng 5 giây bằng công nghệ AI thông minh, hoàn toàn miễn phí và cực nhanh gọn.</p>
+                    <div class="tags">
+                        <span class="tag">#CôngCụ</span>
+                        <span class="tag">#ĐồHọa</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pagination">
+            <div class="page-btn disabled">◀</div>
+            <div class="page-btn active">1</div>
+            <div class="page-btn">2</div>
+            <div class="page-btn">3</div>
+            <div class="page-btn">▶</div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© 2026 WonderWeb. Được xây dựng với đam mê dành cho những người thích lướt web ẩn danh.</p>
+            <div class="footer-links">
+                <a href="#">Điều khoản</a>
+                <a href="#">Chính sách bảo mật</a>
+                <a href="#">Liên hệ</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

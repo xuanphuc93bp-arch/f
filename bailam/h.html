@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WonderWeb ✨ - Khám phá những trang web thú vị nhất thế giới mạng</title>
+    <style>
+        /* RESET & GENERAL STYLES */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #161f32;
+            --accent-color: #3b82f6;
+            --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --tag-bg: #1e293b;
+            --border-color: #24324d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            background-color: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-item a {
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: color 0.3s;
+        }
+
+        .nav-item a:hover, .nav-item.active a {
+            color: var(--text-main);
+        }
+
+        .cta-nav {
+            background: var(--accent-gradient);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 160px 0 80px;
+            text-align: center;
+            background: radial-gradient(circle at 50% -20%, rgba(139, 92, 246, 0.15) 0%, rgba(11, 15, 25, 0) 60%);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+            transform: translateY(-2px);
+        }
+
+        /* SECTION COMMON */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 35px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background-color: var(--border-color);
+        }
+
+        /* CATEGORIES */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.1);
+        }
+
+        .category-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .category-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .category-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* FEATURED / WEBSITE OF THE DAY */
+        .featured-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-card::before {
+            content: 'TIÊU ĐIỂM HÔM NAY';
+            position: absolute;
+            top: 25px;
+            right: -35px;
+            background: #e11d48;
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            letter-spacing: 1px;
+        }
+
+        .featured-img {
+            flex: 1;
+            min-width: 300px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 12px;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .featured-img-placeholder {
+            font-size: 60px;
+            opacity: 0.7;
+        }
+
+        .featured-info {
+            flex: 1.2;
+        }
+
+        .rating {
+            color: #fbbf24;
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .featured-info h3 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .featured-info h3 a:hover {
+            color: var(--accent-color);
+        }
+
+        .featured-desc {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background-color: var(--tag-bg);
+            color: var(--accent-color);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* WEB GRID (TRENDING) */
+        .web-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .web-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .web-card:hover {
+            transform: translateY(-5px);
+            border-color: #4b5563;
+        }
+
+        .web-thumb {
+            height: 160px;
+            background: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .rank-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            color: #fbbf24;
+            border: 1px solid #fbbf24;
+        }
+
+        .web-content {
+            padding: 20px;
+        }
+
+        .web-content h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .web-content h4 a:hover {
+            color: var(--accent-color);
+        }
+
+        .web-content p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 15px;
+            height: 44px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* GACHA MODAL SYSTEM */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(7, 10, 16, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .gacha-box {
+            background-color: var(--card-bg);
+            border: 2px solid var(--border-color);
+            width: 90%;
+            max-width: 500px;
+            border-radius: 24px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(139, 92, 246, 0.2);
+            position: relative;
+            transform: scale(0.8);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal-overlay.active .gacha-box {
+            transform: scale(1);
+        }
+
+        .gacha-title {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Roll Screen Effect */
+        .gacha-screen {
+            background-color: #0b0f19;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gacha-roll-text {
+            font-size: 36px;
+            font-weight: bold;
+            animation: textPulse 0.5s infinite alternate;
+            display: none;
+        }
+
+        @keyframes textPulse {
+            from { transform: scale(0.9); opacity: 0.6; }
+            to { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* Result Screen */
+        .gacha-result {
+            display: none;
+        }
+
+        .result-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .result-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .result-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .close-gacha {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 22px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-gacha:hover {
+            color: #fff;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #070a10;
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .footer-content p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 14px;
+            color: var(--accent-color);
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+            .featured-card {
+                flex-direction: column;
+                padding: 25px;
+            }
+            .featured-img {
+                width: 100%;
+                min-width: unset;
+            }
+            .featured-card::before {
+                top: 15px;
+                right: -45px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER & NAVIGATION -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">WonderWeb ✨</a>
+            <ul class="nav-menu">
+                <li class="nav-item active"><a href="index.html">Khám phá</a></li>
+                <li class="nav-item"><a href="danh-sach.html">Thể loại</a></li>
+                <li class="nav-item"><a href="#">Về chúng tôi</a></li>
+            </ul>
+            <a href="#" class="cta-nav">Đóng góp Web hay</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <h1>Internet rộng lớn hơn bạn tưởng,<br><span>Khám phá ngay!</span></h1>
+            <p>Nơi tổng hợp những góc khuất kỳ lạ, những công cụ hữu ích vô danh và các trang web giải trí bậc nhất thế giới mạng.</p>
+            <div class="hero-buttons">
+                <!-- ĐÃ THAY ĐỔI: Chuyển onclick cũ sang gọi hàm mở hệ thống Gacha tự chế -->
+                <button class="btn btn-primary" onclick="openGacha()">🎰 Bắt đầu Gacha</button>
+                <a href="danh-sach.html" class="btn btn-secondary">Xem danh sách</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="container">
+        <h2 class="section-title">📂 Khám phá theo danh mục</h2>
+        <div class="categories-grid">
+            <div class="category-card" onclick="window.location.href='danh-sach.html'">
+                <span class="category-icon">🛠️</span>
+                <h3>Hữu ích & Công cụ</h3>
+                <p>Tăng hiệu suất công việc, AI ẩn danh, chỉnh sửa ảnh trực tuyến...</p>
+            </div>
+            <div class="category-card" onclick="window.location.href='danh-sach.html'">
+                <span class="category-icon">🎨</span>
+                <h3>Sáng tạo & Nghệ thuật</h3>
+                <p>Triển lãm số tương tác, phối màu, âm thanh thư giãn...</p>
+            </div>
+            <div class="category-card" onclick="window.location.href='danh-sach.html'">
+                <span class="category-icon">🎮</span>
+                <h3>Giải trí & Game</h3>
+                <p>Mini game trên trình duyệt, các web giết thời gian cực cuốn...</p>
+            </div>
+            <div class="category-card" onclick="window.location.href='danh-sach.html'">
+                <span class="category-icon">🧠</span>
+                <h3>Kiến thức kỳ thú</h3>
+                <p>Kho lưu trữ dữ liệu lạ lùng, bản đồ lịch sử, giả lập vũ trụ...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WEBSITE OF THE DAY -->
+    <section class="container">
+        <h2 class="section-title">📍 Tiêu điểm hôm nay</h2>
+        <div class="featured-card">
+            <div class="featured-img">
+                <span class="featured-img-placeholder">📻🌐</span>
+            </div>
+            <div class="featured-info">
+                <span class="rating">⭐⭐⭐⭐⭐ 4.9/5</span>
+                <h3><a href="https://radio.garden" target="_blank">Radio Garden</a></h3>
+                <p class="featured-desc">Một bản đồ tương tác 3D cho phép bạn xoay quả địa cầu và lắng nghe hàng ngàn đài phát thanh trực tiếp (Live Radio) từ bất kỳ quốc gia hay thành phố nào trên thế giới ngay trong thời gian thực.</p>
+                <div class="tags">
+                    <span class="tag">#Bản-Đồ</span>
+                    <span class="tag">#Âm-Nhạc</span>
+                    <span class="tag">#Khám-Phá</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WEB GRID (TRENDING) -->
+    <section class="container">
+        <h2 class="section-title">🔥 Gây nghiện nhất tuần này</h2>
+        <div class="web-grid">
+            <!-- Web 1 -->
+            <div class="web-card">
+                <div class="web-thumb"><span>☝️</span><div class="rank-badge">1</div></div>
+                <div class="web-content">
+                    <h4><a href="https://pointerpointer.com/" target="_blank">Pointer Pointer</a></h4>
+                    <p>Di chuột của bạn đến bất kỳ vị trí nào trên màn hình, hệ thống sẽ tìm một bức ảnh có người đang chỉ tay vào đúng con trỏ của bạn.</p>
+                    <div class="tags"><span class="tag">#KỳQuặc</span><span class="tag">#HàiHước</span></div>
+                </div>
+            </div>
+            <!-- Web 2 -->
+            <div class="web-card">
+                <div class="web-thumb"><span>🚀</span><div class="rank-badge">2</div></div>
+                <div class="web-content">
+                    <h4><a href="https://neal.fun/" target="_blank">Neal.fun</a></h4>
+                    <p>Tuyển tập những mini-game tương tác đỉnh cao như: Thử thách tiêu tiền của Bill Gates, thiết kế iPhone tiếp theo, hay xếp chồng các hành tinh.</p>
+                    <div class="tags"><span class="tag">#TròChơi</span><span class="tag">#GiảiTrí</span></div>
+                </div>
+            </div>
+            <!-- Web 3 -->
+            <div class="web-card">
+                <div class="web-thumb"><span>🪟</span><div class="rank-badge">3</div></div>
+                <div class="web-content">
+                    <h4><a href="https://www.window-swap.com/" target="_blank">WindowSwap</a></h4>
+                    <p>Mở ra một ô cửa sổ ngẫu nhiên được chia sẻ từ nhà của một người lạ ở bất kỳ đâu trên thế giới. Ngắm nhìn trời mưa ở London hay nắng vàng ở Tokyo.</p>
+                    <div class="tags"><span class="tag">#Chill</span><span class="tag">#KếtNối</span></div>
+                </div>
+            </div>
+            <!-- Web 4 -->
+            <div class="web-card">
+                <div class="web-thumb"><span>🌌</span><div class="rank-badge">4</div></div>
+                <div class="web-content">
+                    <h4><a href="https://scaleofuniverse.com/" target="_blank">The Scale of the Universe</a></h4>
+                    <p>Thanh cuộn tương tác cho phép bạn phóng to/thu nhỏ từ những hạt cơ bản siêu nhỏ (quarks) cho đến toàn bộ vũ trụ có thể quan sát được.</p>
+                    <div class="tags"><span class="tag">#VũTrụ</span><span class="tag">#KhoaHọc</span></div>
+                </div>
+            </div>
+            <!-- Web 5 -->
+            <div class="web-card">
+                <div class="web-thumb"><span>🚗</span><div class="rank-badge">5</div></div>
+                <div class="web-content">
+                    <h4><a href="https://driveandlisten.herokuapp.com/" target="_blank">Drive & Listen</a></h4>
+                    <p>Vừa đóng vai hành khách ngồi trên ô tô đi dạo qua các thành phố lớn trên thế giới, vừa nghe các đài phát thanh địa phương bằng tiếng bản xứ.</p>
+                    <div class="tags"><span class="tag">#DuLịch</span><span class="tag">#ThưGiãn</span></div>
+                </div>
+            </div>
+            <!-- Web 6 -->
+            <div class="web-card">
+                <div class="web-thumb"><span>✏️</span><div class="rank-badge">6</div></div>
+                <div class="web-content">
+                    <h4><a href="https://quickdraw.withgoogle.com/" target="_blank">Quick, Draw!</a></h4>
+                    <p>Trò chơi do Google phát triển, yêu cầu bạn vẽ một vật dụng bất kỳ trong 20 giây và mạng trí tuệ nhân tạo (AI) sẽ cố gắng đoán xem bạn đang vẽ gì.</p>
+                    <div class="tags"><span class="tag">#AI</span><span class="tag">#TròChơi</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GACHA MODAL POPUP (MỚI THÊM) -->
+    <div class="modal-overlay" id="gachaModal">
+        <div class="gacha-box">
+            <span class="close-gacha" onclick="closeGacha()">×</span>
+            <div class="gacha-title">🎰 HỆ THỐNG GACHA WEBSITE</div>
+            
+            <div class="gacha-screen">
+                <!-- Chữ chạy hiệu ứng lúc đang quay -->
+                <div class="gacha-roll-text" id="rollText">🔮 Đang quay... 🔮</div>
+                
+                <!-- Kết quả hiển thị sau khi quay xong -->
+                <div class="gacha-result" id="gachaResult">
+                    <div class="result-icon" id="resIcon">☝️</div>
+                    <div class="result-name" id="resName">Pointer Pointer</div>
+                    <div class="result-desc" id="resDesc">Di chuột của bạn đến bất kỳ vị trí nào trên màn hình...</div>
+                </div>
+            </div>
+
+            <!-- Các nút tương tác bên dưới -->
+            <div id="gachaActions">
+                <button class="btn btn-primary" id="btnRoll" onclick="startRolling()">Quay ngẫu nhiên</button>
+                <a href="#" target="_blank" class="btn btn-primary" id="btnVisit" style="display: none; background: #10b981;">Truy cập ngay 🚀</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-content">
+            <p>© 2026 WonderWeb. Được xây dựng với đam mê dành cho những người thích lướt web ẩn danh.</p>
+            <div class="footer-links">
+                <a href="#">Điều khoản</a>
+                <a href="#">Chính sách bảo mật</a>
+                <a href="#">Liên hệ</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT XỬ LÝ GACHA (MỚI THÊM) -->
+    <script>
+        // Kho dữ liệu các web để quay Gacha
+        const webDatabase = [
+            { name: "Radio Garden", url: "https://radio.garden", icon: "📻", desc: "Bản đồ tương tác 3D nghe hàng ngàn đài phát thanh Live từ khắp nơi trên thế giới." },
+            { name: "Pointer Pointer", url: "https://pointerpointer.com/", icon: "☝️", desc: "Tìm một bức ảnh có người đang chỉ tay chuẩn xác vào đúng con trỏ chuột của bạn." },
+            { name: "Neal.fun", url: "https://neal.fun/", icon: "🚀", desc: "Tuyển tập những mini-game tương tác đỉnh cao, siêu hài hước và sáng tạo." },
+            { name: "WindowSwap", url: "https://www.window-swap.com/", icon: "🪟", desc: "Ngắm nhìn thế giới qua ô cửa sổ được chia sẻ trực tiếp từ nhà của một người lạ." },
+            { name: "The Scale of the Universe", url: "https://scaleofuniverse.com/", icon: "🌌", desc: "Thanh cuộn tương tác giúp bạn khám phá thang đo từ hạt cơ bản đến toàn vũ trụ." },
+            { name: "Drive & Listen", url: "https://driveandlisten.herokuapp.com/", icon: "🚗", desc: "Ngồi trên ô tô đi dạo qua các thành phố lớn và nghe đài phát thanh địa phương." },
+            { name: "Quick, Draw!", url: "https://quickdraw.withgoogle.com/", icon: "✏️", desc: "Trò chơi vẽ hình nguệch ngoạc trong 20 giây để AI thông minh của Google đoán tên." }
+        ];
+
+        const modal = document.getElementById('gachaModal');
+        const rollText = document.getElementById('rollText');
+        const gachaResult = document.getElementById('gachaResult');
+        const btnRoll = document.getElementById('btnRoll');
+        const btnVisit = document.getElementById('btnVisit');
+
+        // Mở popup gacha
+        function openGacha() {
+            modal.classList.add('active');
+            resetGachaUI();
+        }
+
+        // Đóng popup gacha
+        function closeGacha() {
+            modal.classList.remove('active');
+        }
+
+        // Đưa giao diện về trạng thái ban đầu để quay lượt mới
+        function resetGachaUI() {
+            rollText.style.display = 'none';
+            gachaResult.style.display = 'block';
+            // Mặc định hiển thị dấu hỏi chờ quay
+            document.getElementById('resIcon').innerText = "❓";
+            document.getElementById('resName').innerText = "Bạn sẽ trúng web nào?";
+            document.getElementById('resDesc').innerText = "Bấm nút bên dưới để bắt đầu quay vận may!";
+            btnRoll.style.display = 'inline-block';
+            btnRoll.innerText = "Quay ngay 🎲";
+            btnVisit.style.display = 'none';
+        }
+
+        // Xử lý hiệu ứng quay hòm vật phẩm
+        function startRolling() {
+            gachaResult.style.display = 'none';
+            rollText.style.display = 'block';
+            btnRoll.style.display = 'none';
+
+            let counter = 0;
+            // Tạo hiệu ứng chữ đổi màu/nhấp nháy tăng tính hồi hộp
+            const interval = setInterval(() => {
+                const randomSample = webDatabase[Math.floor(Math.random() * webDatabase.length)];
+                rollText.innerText = `🔮 ${randomSample.name} 🔮`;
+                counter++;
+                if(counter > 15) { // Dừng quay sau 1.5 giây
+                    clearInterval(interval);
+                    showResult();
+                }
+            }, 100);
+        }
+
+        // Hiển thị kết quả trúng thưởng cuối cùng
+        function showResult() {
+            rollText.style.display = 'none';
+            gachaResult.style.display = 'block';
+
+            // Chọn ngẫu nhiên 1 website trong Database
+            const finalWeb = webDatabase[Math.floor(Math.random() * webDatabase.length)];
+
+            // Nạp dữ liệu vào giao diện kết quả
+            document.getElementById('resIcon').innerText = finalWeb.icon;
+            document.getElementById('resName').innerText = finalWeb.name;
+            document.getElementById('resDesc').innerText = finalWeb.desc;
+
+            // Hiển thị nút bấm Truy cập link trúng thưởng
+            btnVisit.href = finalWeb.url;
+            btnVisit.style.display = 'inline-block';
+            
+            // Hiện lại nút quay để người dùng chơi lại lượt khác nếu muốn
+            btnRoll.innerText = "Quay lại lượt khác 🔄";
+            btnRoll.style.display = 'inline-block';
+        }
+    </script>
+
+</body>
+</html>
